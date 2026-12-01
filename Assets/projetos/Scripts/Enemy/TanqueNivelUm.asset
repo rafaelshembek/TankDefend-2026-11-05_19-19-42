@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec91e38efe4a0ee46b4a096ad6e70b5e, type: 3}
+  m_Name: TanqueNivelUm
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDate
+  tipo: cachado
+  speed: 5
+  speedRotation: 100
+  life: 100
+  nivel: 1
+  prefabsTaque: {fileID: 7634087907105593429, guid: dfa360dbc1353e145b1e582d0cd9ecfe, type: 3}

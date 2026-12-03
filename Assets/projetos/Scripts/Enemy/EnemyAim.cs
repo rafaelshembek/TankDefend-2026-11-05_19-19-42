@@ -7,8 +7,9 @@ public class EnemyAim : MonoBehaviour
     [SerializeField] private Transform origemRaio;
     [SerializeField] private LayerMask layerObstaculo;
     [SerializeField] private bool estouVendoPlayer;
-    [SerializeField] private float anguloVisao = 120f;
-    [SerializeField] private float distanciaDeVisao = 100f;
+
+    [Header("Referencias")]
+    [SerializeField] private EnemyDate enemyData;
 
     Vector3 direcao;
     float distancia;
@@ -20,11 +21,6 @@ public class EnemyAim : MonoBehaviour
     private bool investigating;
     private float currentInvestigationAngle;
     private int investigationDireciton = 1;
-    [Header("Aim Settings")]
-    [SerializeField] private float rotationSpeed = 180f;
-
-    public float AnguloVisao => anguloVisao;
-    public float DistanciaDeVisao => distanciaDeVisao;
 
     void Awake()
     {
@@ -39,7 +35,9 @@ public class EnemyAim : MonoBehaviour
 
     void Start()
     {
-        distanciaDeVisao = 100f;
+
+        if (enemyData == null) return;
+
         if(origemRaio == null)
         {
             Debug.Log($"Sem a referencia da origem do raio");
@@ -66,7 +64,7 @@ public class EnemyAim : MonoBehaviour
                 transform.localRotation = Quaternion.RotateTowards(
                 transform.localRotation,
                 rot,
-                rotationSpeed * Time.deltaTime
+                enemyData.SpeedTorre * Time.deltaTime
             );   
         }
     }
@@ -79,12 +77,12 @@ public class EnemyAim : MonoBehaviour
 
         float dot = Vector3.Dot(transform.forward, direcao);
 
-        float limitesDeAngulo = Mathf.Cos((anguloVisao / 2f) * Mathf.Deg2Rad);
+        float limitesDeAngulo = Mathf.Cos((enemyData.Angulo / 2 ) * Mathf.Deg2Rad);
 
         distancia = Vector3.Distance(transform.position, jogador.position);
 
         
-        if ( dot > limitesDeAngulo && distancia <= distanciaDeVisao)
+        if ( dot > limitesDeAngulo && distancia <= enemyData.DistanciaDeVisao)
         {
             estouVendoPlayer = true;
             DetectarObstaculo();
@@ -101,9 +99,9 @@ public class EnemyAim : MonoBehaviour
     {
         RaycastHit hit;
 
-         if (Physics.Raycast(transform.position, direcao,out hit, Mathf.Infinity, layerObstaculo))
+         if (Physics.Raycast(transform.position, direcao,out hit, distancia, layerObstaculo))
         {
-            Debug.Log($"{hit.transform.name}");
+            // Debug.Log($"{hit.transform.name}");
             estouVendoPlayer = false;
             Debug.DrawRay(origemRaio.position, hit.point - origemRaio.position,Color.red);
         }

@@ -15,6 +15,10 @@ MonoBehaviour:
   tipo: cachado
   speed: 5
   speedRotation: 100
+  speeRotationTorret: 80
   life: 100
   nivel: 1
+  anguloVisao: 100
+  distanciaDeVisao: 50
   prefabsTaque: {fileID: 7634087907105593429, guid: dfa360dbc1353e145b1e582d0cd9ecfe, type: 3}
+  distanciaDeAtack: 12

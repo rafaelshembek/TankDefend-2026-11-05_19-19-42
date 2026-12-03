@@ -154,11 +154,10 @@ GameObject:
   m_Component:
   - component: {fileID: 7634087907105593429}
   - component: {fileID: 568321161606231972}
-  - component: {fileID: 5487367093147422350}
-  - component: {fileID: 2537264498507903708}
-  - component: {fileID: 4200993288007813338}
-  - component: {fileID: -4474634422116196301}
-  - component: {fileID: 2032988538249297747}
+  - component: {fileID: 8398297854965254667}
+  - component: {fileID: 364554616288004282}
+  - component: {fileID: 4293915571599098918}
+  - component: {fileID: 2136230343625205463}
   m_Layer: 6
   m_Name: Enemy
   m_TagString: Enemy
@@ -210,7 +209,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 32
   m_CollisionDetection: 0
---- !u!114 &5487367093147422350
+--- !u!114 &8398297854965254667
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -219,32 +218,32 @@ MonoBehaviour:
   m_GameObject: {fileID: 4333746744647232864}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 261f71f03cf856347ac4aa126fff3f3e, type: 3}
+  m_Script: {fileID: 11500000, guid: d79db37c36da3d648819de07e8a726cf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
-  enemyDate: {fileID: 11400000, guid: 4d3f963882ac8ca479510fdd1373e7c5, type: 2}
-  currentState: 1
-  zonaMorta: {fileID: 2032988538249297747}
-  dodgeDetectionRandius: 5
-  dodgetSpeed: 8
-  dodgeCooldown: 5
-  stoppingDistance: 3
-  enterAttackDistance: 3.5
-  exiteAttackDistance: 5
-  retreatDistancia: 4.5
-  safeDistance: 3.5
-  detectionDistancia: 35
-  visionAngle: 120
-  lastKnownPosition: {x: 0, y: 0, z: 0}
-  searchDuration: 5
-  currentPatrolIndex: 0
-  obstacleLayer:
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyController
+  enemyData: {fileID: 11400000, guid: 4d3f963882ac8ca479510fdd1373e7c5, type: 2}
+  estouVendoPlayer: 0
+  layerObstaculo:
     serializedVersion: 2
     m_Bits: 8
-  limitX: 0
-  limitZ: 0
-  randomPatrolTarget: {x: 0, y: 0, z: 0}
---- !u!114 &2537264498507903708
+  estouVendoObstaculo: 0
+  distancia: 0
+  distanciaRecuo: 10
+  distanciaSegura: 12
+  durationSearch: 5
+--- !u!114 &364554616288004282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4333746744647232864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b027d7e6a1fdfdb4588c491185410acb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MapLimits
+--- !u!114 &4293915571599098918
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -259,32 +258,7 @@ MonoBehaviour:
   firePoint: {fileID: 3937416333884417588}
   projectilePrefabs: {fileID: 4207434961111719439, guid: 2db2da6de3e1afe46b3a1346b6d5f461, type: 3}
   fireRate: 2
---- !u!114 &4200993288007813338
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4333746744647232864}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d08c47f3dce1b24dbcdf03102759b0b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthSystem
-  maxHealth: 100
---- !u!114 &-4474634422116196301
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4333746744647232864}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b027d7e6a1fdfdb4588c491185410acb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MapLimits
---- !u!114 &2032988538249297747
+--- !u!114 &2136230343625205463
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -561,7 +535,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2432503791327242318}
-  - component: {fileID: 3522278563141920840}
+  - component: {fileID: 7300260067174173857}
   m_Layer: 6
   m_Name: TorrentPivol
   m_TagString: Untagged
@@ -586,7 +560,7 @@ Transform:
   - {fileID: 403363989732962651}
   m_Father: {fileID: 7380290103018400800}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3522278563141920840
+--- !u!114 &7300260067174173857
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -603,8 +577,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   estouVendoPlayer: 0
-  anguloVisao: 120
-  distanciaDeVisao: 100
+  enemyData: {fileID: 11400000, guid: 4d3f963882ac8ca479510fdd1373e7c5, type: 2}
   investigationAngle: 60
   investigationSpeed: 90
-  rotationSpeed: 180

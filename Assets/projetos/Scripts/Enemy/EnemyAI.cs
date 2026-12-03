@@ -181,7 +181,7 @@ public class EnemyAI : MonoBehaviour
 
         bool insideVision = angle <= visionAngle / 2;
 
-        playerDetected = distancia <= EnemyAim.DistanciaDeVisao && insideVision && CanSeePlayer();
+        playerDetected = distancia <= enemyDate.DistanciaDeVisao && insideVision && CanSeePlayer();
 
         if (playerDetected)
         {
@@ -428,27 +428,22 @@ public class EnemyAI : MonoBehaviour
 
         rb.MovePosition(rb.position + movement);
     }
-    void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, detectionDistancia);   
-    }
+
     void OnDrawGizmos()
     {
-        if(EnemyAim == null) return;
         // linha que mede a distancia de visão
         Gizmos.color = Color.white;
-        Gizmos.DrawLine(transform.position, transform.position + transform.forward * EnemyAim.DistanciaDeVisao);
+        Gizmos.DrawLine(transform.position, transform.position + transform.forward * enemyDate.DistanciaDeVisao);
         
         
-        float angulo = EnemyAim.AnguloVisao;
+        float angulo = enemyDate.Angulo;
 
         Vector3 esquerdo = Quaternion.Euler(0f, -angulo / 2, 0f) * transform.forward;
         Vector3 direito = Quaternion.Euler(0f, angulo / 2, 0f) * transform.forward;
 
         Gizmos.color = Color.green;
-        Gizmos.DrawLine(transform.position, transform.position + esquerdo * EnemyAim.DistanciaDeVisao);
-        Gizmos.DrawLine(transform.position, transform.position + direito * EnemyAim.DistanciaDeVisao);
+        Gizmos.DrawLine(transform.position, transform.position + esquerdo * enemyDate.DistanciaDeVisao);
+        Gizmos.DrawLine(transform.position, transform.position + direito * enemyDate.DistanciaDeVisao);
         
     }
 }
